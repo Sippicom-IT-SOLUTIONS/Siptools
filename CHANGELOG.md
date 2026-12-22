@@ -424,3 +424,6 @@ repo's commit history when the changelog was introduced.
 
 ## 2026-12-22
 - **SipShot** v1.1.1 - Typed text from web editors, links and table cells no longer appears as an element name in reports.
+
+## 2026-12-22
+- **SipShot** v1.1.2 - Reports are now saved to C:\SippicomInstall\SipShot. Typed text inside table, list and tree entries no longer appears as an element name.
