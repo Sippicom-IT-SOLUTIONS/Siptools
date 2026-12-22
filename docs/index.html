@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Siptools | SIPPICOM IT-Solutions</title>
-<meta name="description" content="Siptools by SIPPICOM IT-Solutions: Windows tools for RDP signing, printer repair, network diagnostics, workstation setup and passwords, plus the Diagnosezentrum. Each tool is a single .exe; a PowerShell one-liner downloads it and starts it." />
+<meta name="description" content="Siptools by SIPPICOM IT-Solutions: Windows tools for RDP signing, printer repair, network diagnostics, workstation setup, passwords and click recording, plus the Diagnosezentrum. Each tool is a single .exe; a PowerShell one-liner downloads it and starts it." />
 <meta name="theme-color" content="#1e1e1e" />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="stylesheet" href="styles.css" />
@@ -47,7 +47,7 @@
 <section class="hero">
   <div class="wrap">
     <h1>The SIPPICOM<br /><span>admin toolkit</span> for Windows.</h1>
-    <p class="lede">The tools SIPPICOM uses on customer workstations and servers: signing RDP files, fixing print spoolers, scanning networks, setting up new PCs, generating passwords and diagnosing support tickets. Each tool is one 64-bit <code class="inline">.exe</code> that needs no installer. A PowerShell one-liner downloads it to <code class="inline">%TEMP%</code> and starts it.</p>
+    <p class="lede">The tools SIPPICOM uses on customer workstations and servers: signing RDP files, fixing print spoolers, scanning networks, setting up new PCs, generating passwords, recording click-by-click guides and diagnosing support tickets. Each tool is one 64-bit <code class="inline">.exe</code> that needs no installer. A PowerShell one-liner downloads it to <code class="inline">%TEMP%</code> and starts it.</p>
 
     <div class="hero-actions">
       <a class="btn btn-primary" href="#hub">Show the hub command</a>
@@ -61,7 +61,7 @@
   <div class="wrap hub-grid">
     <div>
       <h2>One line opens the menu</h2>
-      <p class="section-lede">Paste it into Windows PowerShell. The menu lists RootOfTrust, PaperJamZero, TurnKeyPC, TurnKeyFast, CtrlAltPass and PingMeMaybe, plus an option that saves all six <code class="inline">.exe</code> files to the current folder. The tool you pick is downloaded to <code class="inline">%TEMP%</code> and started from there.</p>
+      <p class="section-lede">Paste it into Windows PowerShell. The menu lists RootOfTrust, PaperJamZero, TurnKeyPC, TurnKeyFast, CtrlAltPass, PingMeMaybe and SipShot, plus an option that saves all seven <code class="inline">.exe</code> files to the current folder. The tool you pick is downloaded to <code class="inline">%TEMP%</code> and started from there.</p>
     </div>
     <div>
       <div class="cmd">
@@ -91,7 +91,7 @@
               <div class="ico"><img src="assets/icons/diagnosezentrum.svg" width="32" height="32" alt="" /></div>
               <div>
                 <h3>Diagnosezentrum <span class="tag dl">ZIP</span></h3>
-                <div class="tagline">Diagnostics &amp; repair center, v1.9.3</div>
+                <div class="tagline">Diagnostics &amp; repair center, v1.9.9</div>
               </div>
             </div>
             <p class="desc">Support-desk tool with a German Windows interface. Pick checks as tiles, run them at once and get a report for the ticket or the customer. Needs no installation.</p>
@@ -113,7 +113,7 @@
             <h4 class="howto-title">Quick start</h4>
             <ol class="howto">
               <li><b>Download</b> the ZIP, unblock it (<i>Properties</i>) and extract <b>all files</b> into one folder.</li>
-              <li><b>Start</b> <code class="inline">Sippicom_Diagnosezentrum.bat</code>. For repairs use <i>Run as administrator</i>.</li>
+              <li><b>Start</b> <code class="inline">Sippicom_Diagnosezentrum.bat</code>. It adds a desktop shortcut and starts the program through it, as administrator (one UAC prompt, from the shortcut). The shortcut disappears when you close the program.</li>
               <li><b>Pick</b> a profile or tiles and click <i>Diagnose starten</i>.</li>
               <li><b>Find the report</b> in <code class="inline">C:\SippicomInstall\diagnose</code>.</li>
             </ol>
@@ -228,6 +228,34 @@
         <div class="card-links">
           <a href="https://github.com/Sippicom-IT-SOLUTIONS/Siptools/raw/main/bin/PingMeMaybe.exe">Download .exe</a>
           <a href="https://github.com/Sippicom-IT-SOLUTIONS/Siptools/blob/main/tools/PingMeMaybe/PingMeMaybe.ps1" target="_blank" rel="noopener">Loader script</a>
+        </div>
+      </article>
+
+      <!-- SipShot -->
+      <article class="tool-card">
+        <div class="top">
+          <div class="ico"><img src="assets/icons/sipshot.ico" width="32" height="32" alt="" /></div>
+          <div>
+            <h3>SipShot</h3>
+            <div class="tagline">Click recorder for step-by-step guides</div>
+          </div>
+        </div>
+        <p class="desc">Records what you do with the mouse and turns it into a report with one screenshot per step. Replaces the Windows Steps Recorder. German interface.</p>
+        <ul class="features">
+          <li>Clicks, drag and drop and scrolling, with window and button names</li>
+          <li>On websites: page title, address without parameters, link or button name</li>
+          <li>Saves an HTML report, a Markdown folder with images and a ZIP to <code class="inline">C:\SippicomInstall\SipShot</code></li>
+          <li>Records only between start and stop, never typed text, and uploads nothing</li>
+          <li><b>Check before sharing:</b> screenshots show the whole monitor</li>
+        </ul>
+        <div class="cmd">
+          <span class="prompt" aria-hidden="true">PS&gt;</span>
+          <code id="c-sipshot">irm https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/tools/SipShot/SipShot.ps1 | iex</code>
+          <button class="copy-btn" type="button" data-copy="#c-sipshot" aria-label="Copy the SipShot command">Copy</button>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Sippicom-IT-SOLUTIONS/Siptools/raw/main/bin/SipShot.exe">Download .exe</a>
+          <a href="https://github.com/Sippicom-IT-SOLUTIONS/Siptools/blob/main/tools/SipShot/SipShot.ps1" target="_blank" rel="noopener">Loader script</a>
         </div>
       </article>
 

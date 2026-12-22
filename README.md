@@ -13,7 +13,7 @@ Landing page: <https://ncscript.xyz/Siptools/>
 
 ## Hub menu
 
-One command opens a menu with all six tools:
+One command opens a menu with all seven tools:
 
 ```powershell
 irm https://ncscript.xyz/Siptools/main.ps1 | iex
@@ -34,7 +34,8 @@ Select a tool:
   [4] > TurnKeyFast    - Workstation Setup (no prompts)
   [5] > CtrlAltPass    - Password & PIN Generator
   [6] > PingMeMaybe    - Network Scanner & Topology Map
-  [7] > Download All   - Save all six .exe files to this folder
+  [7] > SipShot        - Click Recorder for Step-by-Step Guides
+  [8] > Download All   - Save all seven .exe files to this folder
   [Q] > Exit
 ```
 
@@ -52,6 +53,7 @@ The menu starts with the SIPPICOM logo in block characters (left out above). The
 | **TurnKeyFast** | Workstation setup, no prompts | `irm https://ncscript.xyz/Siptools/tools/TurnKeyFast/TurnKeyFast.ps1 \| iex` |
 | **CtrlAltPass** | Password & PIN generator | `irm https://ncscript.xyz/Siptools/tools/CtrlAltPass/CtrlAltPass.ps1 \| iex` |
 | **PingMeMaybe** | Network scanner & topology map | `irm https://ncscript.xyz/Siptools/tools/PingMeMaybe/PingMeMaybe.ps1 \| iex` |
+| **SipShot** | Click recorder for step-by-step guides | `irm https://ncscript.xyz/Siptools/tools/SipShot/SipShot.ps1 \| iex` |
 
 Run RootOfTrust, PaperJamZero and TurnKey as administrator: they change system settings.
 
@@ -104,6 +106,17 @@ One install engine, two ways to run it. Both install several packages in paralle
 - **Wi-Fi:** signal strength, channel and encryption of the current and nearby networks.
 - **Speed test:** download throughput and continuous ping.
 
+### SipShot
+
+Records mouse actions and turns them into a report for step-by-step guides. Replaces the Windows Steps Recorder. German interface.
+
+- Records clicks of all mouse buttons, drag and drop and scrolling, each with a screenshot, window title and control name.
+- On websites it adds the page title, the address without parameters and the HTML ID of the element.
+- Saves to `C:\SippicomInstall\SipShot`: one HTML file, a folder with Markdown and PNG files, and a ZIP with clean screenshots for writing guides.
+- Records only between start and stop. It does not record typed text and does not upload anything.
+- Screenshots show the whole monitor, so check a report for confidential content before sharing it.
+- To record programs that run as administrator, start SipShot as administrator too.
+
 ### Diagnosezentrum
 
 Download only, with a German interface (PowerShell 5.1).
@@ -133,15 +146,18 @@ It is not a one-liner because the script needs its `assets` folder next to it. D
 │   ├── TurnKeyPC/TurnKeyPC.ps1
 │   ├── TurnKeyFast/TurnKeyFast.ps1
 │   ├── CtrlAltPass/CtrlAltPass.ps1
-│   └── PingMeMaybe/PingMeMaybe.ps1
+│   ├── PingMeMaybe/PingMeMaybe.ps1
+│   └── SipShot/SipShot.ps1
 ├── bin/                       Published 64-bit .exe files (source of truth, filled by the
-│   │                           private Siptools-Raw build pipeline)
+│   │                           private Siptools-Raw build pipeline, except SipShot.exe which
+│   │                           comes from the private sipshot repository)
 │   ├── RootOfTrust.exe
 │   ├── PaperJamZero.exe
 │   ├── TurnKeyPC.exe
 │   ├── TurnKeyFast.exe
 │   ├── CtrlAltPass.exe
-│   └── PingMeMaybe.exe
+│   ├── PingMeMaybe.exe
+│   └── SipShot.exe
 └── docs/                      Landing page (GitHub Pages, custom domain ncscript.xyz)
     ├── downloads/
     │   └── Sippicom_Diagnosezentrum.zip
@@ -157,6 +173,8 @@ It is not a one-liner because the script needs its `assets` folder next to it. D
 ## How builds get here
 
 The C# sources and the build script (`Build-And-Deploy.ps1`) live in the private repository `Sippicom-IT-SOLUTIONS/Siptools-Raw`. That pipeline compiles and obfuscates the tools, writes the changelog entries and pushes the finished `.exe` files into `bin/`. This repository only holds what gets published.
+
+SipShot is the exception: it is built from its own private repository, `Sippicom-IT-SOLUTIONS/sipshot`, and is not obfuscated.
 
 ---
 

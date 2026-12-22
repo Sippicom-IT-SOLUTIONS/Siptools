@@ -64,10 +64,11 @@ do {
     Write-Host '  [4] > TurnKeyFast    - Workstation Setup (no prompts)' -ForegroundColor White
     Write-Host '  [5] > CtrlAltPass    - Password & PIN Generator' -ForegroundColor White
     Write-Host '  [6] > PingMeMaybe    - Network Scanner & Topology Map' -ForegroundColor White
-    Write-Host '  [7] > Download All   - Save all six .exe files to this folder' -ForegroundColor White
+    Write-Host '  [7] > SipShot        - Click Recorder for Step-by-Step Guides' -ForegroundColor White
+    Write-Host '  [8] > Download All   - Save all seven .exe files to this folder' -ForegroundColor White
     Write-Host '  [Q] > Exit' -ForegroundColor Red
     Write-Host ''
-    Write-Host 'Enter selection [1-7, Q]: ' -NoNewline -ForegroundColor Yellow
+    Write-Host 'Enter selection [1-8, Q]: ' -NoNewline -ForegroundColor Yellow
 
     $choice = Read-Host
 
@@ -78,10 +79,11 @@ do {
         '4' { Launch-Tool 'TurnKeyFast' 'TurnKeyFast.exe'; Start-Sleep -Seconds 1 }
         '5' { Launch-Tool 'CtrlAltPass' 'CtrlAltPass.exe'; Start-Sleep -Seconds 1 }
         '6' { Launch-Tool 'PingMeMaybe' 'PingMeMaybe.exe'; Start-Sleep -Seconds 1 }
-        '7' {
+        '7' { Launch-Tool 'SipShot' 'SipShot.exe'; Start-Sleep -Seconds 1 }
+        '8' {
             Write-Host ''
-            Write-Host '--> Downloading all six .exe files to the current folder...' -ForegroundColor Cyan
-            $bins = @('RootOfTrust.exe', 'PaperJamZero.exe', 'TurnKeyPC.exe', 'TurnKeyFast.exe', 'CtrlAltPass.exe', 'PingMeMaybe.exe')
+            Write-Host '--> Downloading all seven .exe files to the current folder...' -ForegroundColor Cyan
+            $bins = @('RootOfTrust.exe', 'PaperJamZero.exe', 'TurnKeyPC.exe', 'TurnKeyFast.exe', 'CtrlAltPass.exe', 'PingMeMaybe.exe', 'SipShot.exe')
             $wc = New-Object System.Net.WebClient
             $failed = 0
             foreach ($b in $bins) {

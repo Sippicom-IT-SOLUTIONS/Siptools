@@ -416,3 +416,14 @@ repo's commit history when the changelog was introduced.
 - Landing page: a Menu button on phones (the nav links used to disappear), 44px tap targets, a <main> landmark, visible focus, a skip link, copy buttons with their own names and a visible error state, image sizes, and no motion when the system asks for reduced motion. Gray text on the tool cards now meets WCAG AA contrast.
 - main.ps1: "Download All" saves to the PowerShell folder you are in and reports how many downloads failed instead of always saying all succeeded.
 - Replaced the em dashes in this changelog.
+
+## 2026-12-22
+- **SipShot** v1.1.0 - New tool: records mouse actions with screenshots and saves them as a report for step-by-step guides.
+  - Added to the hub menu (option 7, "Download All" is now 8), the landing page, the README and the CI check.
+  - Built from its own private repository and not obfuscated.
+
+## 2026-12-22
+- **SipShot** v1.1.1 - Typed text from web editors, links and table cells no longer appears as an element name in reports.
+
+## 2026-12-22
+- **SipShot** v1.1.2 - Reports are now saved to C:\SippicomInstall\SipShot. Typed text inside table, list and tree entries no longer appears as an element name.
