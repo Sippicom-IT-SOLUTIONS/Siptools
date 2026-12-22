@@ -112,7 +112,7 @@ Records mouse actions and turns them into a report for step-by-step guides. Repl
 
 - Records clicks of all mouse buttons, drag and drop and scrolling, each with a screenshot, window title and control name.
 - On websites it adds the page title, the address without parameters and the HTML ID of the element.
-- Saves to `Documents\SipShot`: one HTML file, a folder with Markdown and PNG files, and a ZIP with clean screenshots for writing guides.
+- Saves to `C:\SippicomInstall\SipShot`: one HTML file, a folder with Markdown and PNG files, and a ZIP with clean screenshots for writing guides.
 - Records only between start and stop. It does not record typed text and does not upload anything.
 - Screenshots show the whole monitor, so check a report for confidential content before sharing it.
 - To record programs that run as administrator, start SipShot as administrator too.
