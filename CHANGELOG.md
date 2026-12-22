@@ -421,3 +421,6 @@ repo's commit history when the changelog was introduced.
 - **SipShot** v1.1.0 - New tool: records mouse actions with screenshots and saves them as a report for step-by-step guides.
   - Added to the hub menu (option 7, "Download All" is now 8), the landing page, the README and the CI check.
   - Built from its own private repository and not obfuscated.
+
+## 2026-12-22
+- **SipShot** v1.1.1 - Typed text from web editors, links and table cells no longer appears as an element name in reports.
