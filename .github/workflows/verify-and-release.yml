@@ -49,3 +49,42 @@ jobs:
             exit 1
           }
         }
+
+  mirror-to-docs:
+    name: Mirror main.ps1/tools/bin into docs/ (served as ncscript.xyz/Siptools)
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Mirror customer-facing files into docs/
+      shell: pwsh
+      run: |
+        # bin/, main.ps1 and tools/ stay the source of truth (bin/ is filled by the private
+        # Siptools-Raw build pipeline). This job mirrors them into docs/ so GitHub Pages serves
+        # them at https://ncscript.xyz/Siptools/..., because raw.githubusercontent.com is
+        # blocked by Cisco Umbrella at several customer sites.
+        New-Item -ItemType Directory -Force -Path docs/bin | Out-Null
+        Copy-Item main.ps1 docs/main.ps1 -Force
+        if (Test-Path docs/tools) { Remove-Item docs/tools -Recurse -Force }
+        Copy-Item tools docs/tools -Recurse -Force
+        Get-ChildItem bin -Filter *.exe | Copy-Item -Destination docs/bin -Force
+
+    - name: Commit mirror if changed
+      shell: pwsh
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add docs/main.ps1 docs/tools docs/bin
+        git diff --cached --quiet
+        if ($LASTEXITCODE -eq 0) {
+          Write-Host "No changes to mirror."
+        } else {
+          git commit -m "Mirror main.ps1/tools/bin in docs/ spiegeln (automatisch) [skip ci]"
+          git push
+        }

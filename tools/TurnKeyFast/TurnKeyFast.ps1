@@ -1,4 +1,4 @@
-$url = 'https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/bin/TurnKeyFast.exe'
+$url = 'https://ncscript.xyz/Siptools/bin/TurnKeyFast.exe'
 $dest = Join-Path $env:TEMP 'TurnKeyFast.exe'
 
 Write-Host '--> Downloading SIPPICOM TurnKeyFast to %TEMP% and starting it...' -ForegroundColor Cyan

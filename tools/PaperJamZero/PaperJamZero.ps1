@@ -1,4 +1,4 @@
-$url = 'https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/bin/PaperJamZero.exe'
+$url = 'https://ncscript.xyz/Siptools/bin/PaperJamZero.exe'
 $dest = Join-Path $env:TEMP 'PaperJamZero.exe'
 
 Write-Host '--> Downloading SIPPICOM PaperJamZero to %TEMP% and starting it...' -ForegroundColor Cyan

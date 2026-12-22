@@ -1,4 +1,4 @@
-$url = 'https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/bin/TurnKeyPC.exe'
+$url = 'https://ncscript.xyz/Siptools/bin/TurnKeyPC.exe'
 $dest = Join-Path $env:TEMP 'TurnKeyPC.exe'
 
 Write-Host '--> Downloading SIPPICOM TurnKeyPC to %TEMP% and starting it...' -ForegroundColor Cyan

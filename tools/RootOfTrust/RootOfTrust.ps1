@@ -1,6 +1,6 @@
 $FilePath = if ($args.Count -gt 0) { $args[0] } else { $null }
 
-$url = 'https://raw.githubusercontent.com/Sippicom-IT-SOLUTIONS/Siptools/main/bin/RootOfTrust.exe'
+$url = 'https://ncscript.xyz/Siptools/bin/RootOfTrust.exe'
 $dest = Join-Path $env:TEMP 'RootOfTrust.exe'
 
 Write-Host '--> Downloading SIPPICOM RootOfTrust to %TEMP% and starting it...' -ForegroundColor Cyan
